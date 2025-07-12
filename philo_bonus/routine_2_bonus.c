@@ -1,0 +1,52 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   routine_2_bonus.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ahalaoui <ahalaoui@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/11 11:12:15 by ahalaoui          #+#    #+#             */
+/*   Updated: 2025/07/11 11:12:18 by ahalaoui         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "philo_bonus.h"
+
+void	*death_monitor(void *arg)
+{
+	t_philo	*philo;
+
+	philo = (t_philo *)arg;
+	while (is_sim_run(philo->data))
+	{
+		if (check_death(philo) == 1)
+		{
+			print_status(philo, "died");
+			end_sim(philo->data);
+			exit(1);
+		}
+		usleep(1000);
+	}
+	return (NULL);
+}
+
+int	check_death(t_philo *philo)
+{
+	long long	now;
+	long long	last_time;
+
+	now = curr_time();
+	sem_wait(philo->data->meal_sem);
+	last_time = now - philo->last_eat_time;
+	sem_post(philo->data->meal_sem);
+	if (last_time >= philo->data->time_to_die)
+		return (1);
+	return (0);
+}
+
+void	end_sim(t_data *data)
+{
+	sem_wait(data->sim_sem);
+	data->sim_run = 0;
+	sem_post(data->sim_sem);
+}
