@@ -193,8 +193,13 @@ void	life_philo(t_philo *philo)
 			
 			// Check if this philosopher has eaten enough meals
 			if (check_meal_completion(philo))
-				break ;
-			
+			{
+				sem_wait(philo->data->sim_sem);
+				philo->data->sim_run = 0;
+				sem_post(philo->data->sim_sem);
+				break;
+
+			}
 			sleep_and_think(philo);
 		}
 		else
