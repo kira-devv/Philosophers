@@ -21,6 +21,8 @@
 # include <string.h>
 # include <semaphore.h>
 # include <signal.h>
+# include <fcntl.h>
+# include <sys/wait.h>
 
 # define CHECK_NUM "\033[0;34mInvalid argument: Not a valid Number\n\033[0m"
 # define NOT_VALID "\033[0;31mInvalid number of arguments\n\033[0m"

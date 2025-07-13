@@ -12,7 +12,7 @@
 
 NAME = philo_bonus
 CC = cc
-FLAGS = -Wall -Wextra -Werror -pthread
+FLAGS = -Wall -Wextra -Werror -pthread #-fsanitize=thread
 RM = rm -f
 
 SRC_BONUS = main_bonus.c \
