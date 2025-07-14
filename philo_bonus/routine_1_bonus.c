@@ -28,10 +28,40 @@ void	print_status(t_philo *philo, char *str)
 		sem_post(philo->data->print_sem);
 }
 
+// int	start_sim(t_data *data)
+// {
+// 	int	i;
+// 	int	status;
+
+// 	i = 0;
+// 	while (i < data->num_philo)
+// 	{
+// 		data->pids[i] = fork();
+// 		if (data->pids[i] == -1)
+// 			return (printf("Fork failed\n"), 1);
+// 		if (data->pids[i] == 0)
+// 		{
+// 			data->philos[i].pid = getpid();
+// 			life_philo(&data->philos[i]);
+// 			exit(0);
+// 		}
+// 		i++;
+// 	}
+// 	waitpid(-1, &status, 0);
+// 	i = -1;
+// 	while (++i < data->num_philo)
+// 		kill(data->pids[i], SIGTERM);
+// 	i = -1;
+// 	while (++i < data->num_philo)
+// 		waitpid(data->pids[i], &status, 0);
+// 	return (0);
+// }
+
 int	start_sim(t_data *data)
 {
 	int	i;
 	int	status;
+	int	finished_philos;
 
 	i = 0;
 	while (i < data->num_philo)
@@ -41,19 +71,30 @@ int	start_sim(t_data *data)
 			return (printf("Fork failed\n"), 1);
 		if (data->pids[i] == 0)
 		{
-			data->philos[i].pid = getpid();
 			life_philo(&data->philos[i]);
 			exit(0);
 		}
 		i++;
 	}
-	waitpid(-1, &status, 0);
+
+	finished_philos = 0;
+	// Wait for children to exit one by one
+	while (waitpid(-1, &status, 0) > 0)
+	{
+		// Check if a child exited with status 1 (died)
+		if (WIFEXITED(status) && WEXITSTATUS(status) == 1)
+			break; // A philosopher died, end the simulation
+			
+		finished_philos++;
+		// Check if all philosophers have finished their meals
+		if (data->nb_meals != -1 && finished_philos == data->num_philo)
+			break; // All done, end the simulation
+	}
+
+	// Terminate any remaining processes (important if a death occurred)
 	i = -1;
 	while (++i < data->num_philo)
 		kill(data->pids[i], SIGTERM);
-	i = -1;
-	while (++i < data->num_philo)
-		waitpid(data->pids[i], &status, 0);
 	return (0);
 }
 
