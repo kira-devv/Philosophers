@@ -35,7 +35,7 @@ typedef struct s_philo
 {
 	int				id;
 	int				meals_eaten;
-	long long		last_eat_time;
+	_Atomic long long		last_eat_time;
 	long long		start_time;
 	pthread_t		monitor_thread;
 	pid_t			pid;
@@ -49,7 +49,7 @@ typedef struct s_data
 	long long		time_to_eat;
 	long long		time_to_sleep;
 	long long		nb_meals;
-	int				sim_run;
+	_Atomic int				sim_run;
 	long long		start_time;
 	pid_t			*pids;
 	sem_t			*forks;

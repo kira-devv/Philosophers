@@ -25,7 +25,6 @@ void	sleep_and_think(t_philo *philo)
 		time_to_wait(1, philo->data);
 }
 
-
 int	take_forks(t_philo *philo)
 {
 	t_data *data;
