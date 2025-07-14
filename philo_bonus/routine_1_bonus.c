@@ -76,26 +76,25 @@ int	start_sim(t_data *data)
 		}
 		i++;
 	}
-
 	finished_philos = 0;
-	// Wait for children to exit one by one
 	while (waitpid(-1, &status, 0) > 0)
 	{
-		// Check if a child exited with status 1 (died)
 		if (WIFEXITED(status) && WEXITSTATUS(status) == 1)
-			break; // A philosopher died, end the simulation
-			
+			break;
 		finished_philos++;
-		// Check if all philosophers have finished their meals
 		if (data->nb_meals != -1 && finished_philos == data->num_philo)
-			break; // All done, end the simulation
+			break;
 	}
-
-	// Terminate any remaining processes (important if a death occurred)
 	i = -1;
-	while (++i < data->num_philo)
-		kill(data->pids[i], SIGTERM);
-	return (0);
+    while (++i < data->num_philo)
+    {
+        if (data->pids[i] > 0)
+        {
+            kill(data->pids[i], SIGKILL);
+            waitpid(data->pids[i], NULL, 0);
+        }
+    }
+    return (cleanup_semaphores(data), ft_free(data), 0);
 }
 
 static void	handle_single_philo(t_philo *philo)
@@ -138,9 +137,10 @@ void	life_philo(t_philo *philo)
 			drop_forks(philo);
 			if (check_meal_completion(philo))
 			{
-				sem_wait(philo->data->sim_sem);
-				philo->data->sim_run = 0;
-				sem_post(philo->data->sim_sem);
+				// sem_wait(philo->data->sim_sem);
+				// philo->data->sim_run = 0;
+				// sem_post(philo->data->sim_sem);
+				end_sim(philo->data);
 				break;
 			}
 			sleep_and_think(philo);

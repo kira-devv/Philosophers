@@ -57,10 +57,23 @@ void	cleanup_semaphores(t_data *data)
 	}
 }
 
-void	ft_free(t_data *data)
+// void	ft_free(t_data *data)
+// {
+// 	if (data->pids)
+// 		free(data->pids);
+// 	if (data->philos)
+// 		free(data->philos);
+// }
+
+void ft_free(t_data *data)
 {
-	if (data->pids)
-		free(data->pids);
-	if (data->philos)
-		free(data->philos);
+    if (data)
+    {
+        if (data->pids)
+            free(data->pids);
+        if (data->philos)
+            free(data->philos);
+        data->pids = NULL;
+        data->philos = NULL;
+    }
 }
