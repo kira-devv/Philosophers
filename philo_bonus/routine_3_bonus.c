@@ -25,27 +25,46 @@ void	sleep_and_think(t_philo *philo)
 		time_to_wait(1, philo->data);
 }
 
+
 int	take_forks(t_philo *philo)
 {
-	if (!is_sim_run(philo->data))
+	t_data *data;
+
+	data = philo->data;
+	if (!is_sim_run(data))
 		return (0);
-	sem_wait(philo->data->forks);
-	if (!is_sim_run(philo->data))
-	{
-		sem_post(philo->data->forks);
-		return (0);
-	}
+	sem_wait(data->forks);
+	if (!is_sim_run(data))
+		return (sem_post(data->forks), 0);
 	print_status(philo, "has taken a fork");
-	sem_wait(philo->data->forks);
-	if (!is_sim_run(philo->data))
-	{
-		sem_post(philo->data->forks);
-		sem_post(philo->data->forks);
-		return (0);
-	}
+	sem_wait(data->forks);
+	if (!is_sim_run(data))
+		return (sem_post(data->forks), sem_post(data->forks), 0);
 	print_status(philo, "has taken a fork");
 	return (1);
 }
+
+// int	take_forks(t_philo *philo)
+// {
+// 	if (!is_sim_run(philo->data))
+// 		return (0);
+// 	sem_wait(philo->data->forks);
+// 	if (!is_sim_run(philo->data))
+// 	{
+// 		sem_post(philo->data->forks);
+// 		return (0);
+// 	}
+// 	print_status(philo, "has taken a fork");
+// 	sem_wait(philo->data->forks);
+// 	if (!is_sim_run(philo->data))
+// 	{
+// 		sem_post(philo->data->forks);
+// 		sem_post(philo->data->forks);
+// 		return (0);
+// 	}
+// 	print_status(philo, "has taken a fork");
+// 	return (1);
+// }
 
 void	eat(t_philo *philo)
 {
@@ -56,7 +75,6 @@ void	eat(t_philo *philo)
 	philo->last_eat_time = curr_time();
 	philo->meals_eaten++;
 	sem_post(philo->data->meal_sem);
-	
 	time_to_wait(philo->data->time_to_eat, philo->data);
 }
 
