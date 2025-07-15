@@ -6,7 +6,7 @@
 /*   By: ahalaoui <ahalaoui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/11 11:12:20 by ahalaoui          #+#    #+#             */
-/*   Updated: 2025/07/11 12:13:02 by ahalaoui         ###   ########.fr       */
+/*   Updated: 2025/07/15 10:28:35 by ahalaoui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,37 +43,15 @@ int	take_forks(t_philo *philo)
 	return (1);
 }
 
-// int	take_forks(t_philo *philo)
-// {
-// 	if (!is_sim_run(philo->data))
-// 		return (0);
-// 	sem_wait(philo->data->forks);
-// 	if (!is_sim_run(philo->data))
-// 	{
-// 		sem_post(philo->data->forks);
-// 		return (0);
-// 	}
-// 	print_status(philo, "has taken a fork");
-// 	sem_wait(philo->data->forks);
-// 	if (!is_sim_run(philo->data))
-// 	{
-// 		sem_post(philo->data->forks);
-// 		sem_post(philo->data->forks);
-// 		return (0);
-// 	}
-// 	print_status(philo, "has taken a fork");
-// 	return (1);
-// }
-
 void	eat(t_philo *philo)
 {
 	if (!is_sim_run(philo->data))
 		return ;
 	print_status(philo, "is eating");
 	sem_wait(philo->data->meal_sem);
-	philo->last_eat_time = curr_time();
-	philo->meals_eaten++;
-	sem_post(philo->data->meal_sem);
+	philo->last_eat_time = curr_time(); // hona aydan
+	philo->meals_eaten++; // hona
+	sem_post(philo->data->meal_sem); // hona
 	time_to_wait(philo->data->time_to_eat, philo->data);
 }
 

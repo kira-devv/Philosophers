@@ -6,13 +6,13 @@
 #    By: ahalaoui <ahalaoui@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/11 11:11:37 by ahalaoui          #+#    #+#              #
-#    Updated: 2025/07/11 11:11:38 by ahalaoui         ###   ########.fr        #
+#    Updated: 2025/07/15 10:04:34 by ahalaoui         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = philo_bonus
 CC = cc
-FLAGS = -Wall -Wextra -Werror -pthread #-fsanitize=address
+FLAGS = -Wall -Wextra -Werror -pthread -fsanitize=thread
 RM = rm -f
 
 SRC_BONUS = main_bonus.c \

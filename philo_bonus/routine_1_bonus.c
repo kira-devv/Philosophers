@@ -6,7 +6,7 @@
 /*   By: ahalaoui <ahalaoui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/11 11:12:11 by ahalaoui          #+#    #+#             */
-/*   Updated: 2025/07/11 12:32:17 by ahalaoui         ###   ########.fr       */
+/*   Updated: 2025/07/15 10:21:42 by ahalaoui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,42 +28,8 @@ void	print_status(t_philo *philo, char *str)
 		sem_post(philo->data->print_sem);
 }
 
-// int	start_sim(t_data *data)
-// {
-// 	int	i;
-// 	int	status;
-
-// 	i = 0;
-// 	while (i < data->num_philo)
-// 	{
-// 		data->pids[i] = fork();
-// 		if (data->pids[i] == -1)
-// 			return (printf("Fork failed\n"), 1);
-// 		if (data->pids[i] == 0)
-// 		{
-// 			data->philos[i].pid = getpid();
-// 			life_philo(&data->philos[i]);
-// 			exit(0);
-// 		}
-// 		i++;
-// 	}
-// 	waitpid(-1, &status, 0);
-// 	i = -1;
-// 	while (++i < data->num_philo)
-// 		kill(data->pids[i], SIGTERM);
-// 	i = -1;
-// 	while (++i < data->num_philo)
-// 		waitpid(data->pids[i], &status, 0);
-// 	return (0);
-// }
-
-int	start_sim(t_data *data)
+int	start_sim(t_data *data, int i, int status, int end_philo)
 {
-	int	i;
-	int	status;
-	int	finished_philos;
-
-	i = 0;
 	while (i < data->num_philo)
 	{
 		data->pids[i] = fork();
@@ -76,24 +42,18 @@ int	start_sim(t_data *data)
 		}
 		i++;
 	}
-	finished_philos = 0;
 	while (waitpid(-1, &status, 0) > 0)
 	{
 		if (WIFEXITED(status) && WEXITSTATUS(status) == 1)
 			break;
-		finished_philos++;
-		if (data->nb_meals != -1 && finished_philos == data->num_philo)
+		end_philo++;
+		if (data->nb_meals != -1 && end_philo == data->num_philo)
 			break;
 	}
 	i = -1;
     while (++i < data->num_philo)
-    {
         if (data->pids[i] > 0)
-        {
-            kill(data->pids[i], SIGKILL);
-            waitpid(data->pids[i], NULL, 0);
-        }
-    }
+			(1) && kill(data->pids[i], SIGKILL), waitpid(data->pids[i], NULL, 0);
     return (cleanup_semaphores(data), ft_free(data), 0);
 }
 
@@ -137,9 +97,6 @@ void	life_philo(t_philo *philo)
 			drop_forks(philo);
 			if (check_meal_completion(philo))
 			{
-				// sem_wait(philo->data->sim_sem);
-				// philo->data->sim_run = 0;
-				// sem_post(philo->data->sim_sem);
 				end_sim(philo->data);
 				break;
 			}
@@ -157,7 +114,8 @@ int	is_sim_run(t_data *data)
 	int	running;
 
 	sem_wait(data->sim_sem);
-	running = data->sim_run;
+	// running = data->sim_run;  hona
+	running = 1;
 	sem_post(data->sim_sem);
 	return (running);
 }

@@ -6,7 +6,7 @@
 /*   By: ahalaoui <ahalaoui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/11 11:11:47 by ahalaoui          #+#    #+#             */
-/*   Updated: 2025/07/11 12:27:29 by ahalaoui         ###   ########.fr       */
+/*   Updated: 2025/07/15 10:25:32 by ahalaoui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ typedef struct s_philo
 {
 	int				id;
 	int				meals_eaten;
-	_Atomic long long		last_eat_time;
+	long long		last_eat_time;
 	long long		start_time;
 	pthread_t		monitor_thread;
 	pid_t			pid;
@@ -49,7 +49,7 @@ typedef struct s_data
 	long long		time_to_eat;
 	long long		time_to_sleep;
 	long long		nb_meals;
-	_Atomic int				sim_run;
+	int				sim_run;
 	long long		start_time;
 	pid_t			*pids;
 	sem_t			*forks;
@@ -65,7 +65,7 @@ void		time_to_wait(long long duration_ms, t_data *data);
 long		ft_atoi(char *str);
 int			check_args(int ac, char **av);
 int			ft_strcmp(char *s1, char *s2);
-int			start_sim(t_data *data);
+int	start_sim(t_data *data, int i, int status, int end_philo);
 void		life_philo(t_philo *philo);
 void		*death_monitor(void *arg);
 int			take_forks(t_philo *philo);

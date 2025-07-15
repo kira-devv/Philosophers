@@ -6,7 +6,7 @@
 /*   By: ahalaoui <ahalaoui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/11 11:11:41 by ahalaoui          #+#    #+#             */
-/*   Updated: 2025/07/11 11:11:44 by ahalaoui         ###   ########.fr       */
+/*   Updated: 2025/07/15 10:19:58 by ahalaoui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,7 @@ int	main(int ac, char **av)
 		return (1);
 	if (in_philo(&data) == 1)
 		return (cleanup_semaphores(&data), ft_free(&data), 1);
-	if (start_sim(&data) == 1)
+	if (start_sim(&data, 0, 0, 0) == 1)
 		return (cleanup_semaphores(&data), ft_free(&data), 1);
 	return (cleanup_semaphores(&data), ft_free(&data), 0);
 }
