@@ -6,7 +6,7 @@
 /*   By: ahalaoui <ahalaoui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/11 11:12:11 by ahalaoui          #+#    #+#             */
-/*   Updated: 2025/07/15 10:21:42 by ahalaoui         ###   ########.fr       */
+/*   Updated: 2025/07/15 11:52:31 by ahalaoui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,16 +45,16 @@ int	start_sim(t_data *data, int i, int status, int end_philo)
 	while (waitpid(-1, &status, 0) > 0)
 	{
 		if (WIFEXITED(status) && WEXITSTATUS(status) == 1)
-			break;
+			break ;
 		end_philo++;
 		if (data->nb_meals != -1 && end_philo == data->num_philo)
-			break;
+			break ;
 	}
 	i = -1;
-    while (++i < data->num_philo)
-        if (data->pids[i] > 0)
-			(1) && kill(data->pids[i], SIGKILL), waitpid(data->pids[i], NULL, 0);
-    return (cleanup_semaphores(data), ft_free(data), 0);
+	while (++i < data->num_philo)
+		if (data->pids[i] > 0)
+			(1) && kill(data->pids[i], 9), waitpid(data->pids[i], NULL, 0);
+	return (cleanup_semaphores(data), ft_free(data), 0);
 }
 
 static void	handle_single_philo(t_philo *philo)
@@ -77,7 +77,6 @@ static int	check_meal_completion(t_philo *philo)
 	sem_wait(philo->data->meal_sem);
 	meals_count = philo->meals_eaten;
 	sem_post(philo->data->meal_sem);
-	
 	return (meals_count >= philo->data->nb_meals);
 }
 
@@ -98,7 +97,7 @@ void	life_philo(t_philo *philo)
 			if (check_meal_completion(philo))
 			{
 				end_sim(philo->data);
-				break;
+				break ;
 			}
 			sleep_and_think(philo);
 		}
@@ -107,15 +106,4 @@ void	life_philo(t_philo *philo)
 	}
 	pthread_join(philo->monitor_thread, NULL);
 	exit(0);
-}
-
-int	is_sim_run(t_data *data)
-{
-	int	running;
-
-	sem_wait(data->sim_sem);
-	// running = data->sim_run;  hona
-	running = 1;
-	sem_post(data->sim_sem);
-	return (running);
 }

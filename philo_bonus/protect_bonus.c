@@ -6,7 +6,7 @@
 /*   By: ahalaoui <ahalaoui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/11 11:12:07 by ahalaoui          #+#    #+#             */
-/*   Updated: 2025/07/15 10:21:29 by ahalaoui         ###   ########.fr       */
+/*   Updated: 2025/07/15 11:52:24 by ahalaoui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,15 +57,25 @@ void	cleanup_semaphores(t_data *data)
 	}
 }
 
-void ft_free(t_data *data)
+void	ft_free(t_data *data)
 {
-    if (data)
-    {
-        if (data->pids)
-            free(data->pids);
-        if (data->philos)
-            free(data->philos);
-        data->pids = NULL;
-        data->philos = NULL;
-    }
+	if (data)
+	{
+		if (data->pids)
+			free(data->pids);
+		if (data->philos)
+			free(data->philos);
+		data->pids = NULL;
+		data->philos = NULL;
+	}
+}
+
+int	is_sim_run(t_data *data)
+{
+	int	running;
+
+	sem_wait(data->sim_sem);
+	running = data->sim_run;
+	sem_post(data->sim_sem);
+	return (running);
 }

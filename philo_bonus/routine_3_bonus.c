@@ -6,7 +6,7 @@
 /*   By: ahalaoui <ahalaoui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/11 11:12:20 by ahalaoui          #+#    #+#             */
-/*   Updated: 2025/07/15 10:28:35 by ahalaoui         ###   ########.fr       */
+/*   Updated: 2025/07/15 11:41:52 by ahalaoui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	sleep_and_think(t_philo *philo)
 
 int	take_forks(t_philo *philo)
 {
-	t_data *data;
+	t_data	*data;
 
 	data = philo->data;
 	if (!is_sim_run(data))
@@ -49,9 +49,9 @@ void	eat(t_philo *philo)
 		return ;
 	print_status(philo, "is eating");
 	sem_wait(philo->data->meal_sem);
-	philo->last_eat_time = curr_time(); // hona aydan
-	philo->meals_eaten++; // hona
-	sem_post(philo->data->meal_sem); // hona
+	philo->last_eat_time = curr_time();
+	philo->meals_eaten++;
+	sem_post(philo->data->meal_sem);
 	time_to_wait(philo->data->time_to_eat, philo->data);
 }
 
