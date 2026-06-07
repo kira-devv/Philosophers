@@ -53,7 +53,10 @@ int	start_sim(t_data *data, int i, int status, int end_philo)
 	i = -1;
 	while (++i < data->num_philo)
 		if (data->pids[i] > 0)
-			(1) && kill(data->pids[i], 9), waitpid(data->pids[i], NULL, 0);
+		{
+			kill(data->pids[i], 9);
+			waitpid(data->pids[i], NULL, 0);
+		}
 	return (cleanup_semaphores(data), ft_free(data), 0);
 }
 
