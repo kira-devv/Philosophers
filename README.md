@@ -1,14 +1,3 @@
-# Philosophers
-
-A simulation of the classic **Dining Philosophers** problem — a concurrency challenge where philosophers sit at a round table, think, pick up forks, eat, and occasionally die of starvation if not fed in time.
-
-This project is part of the **42 School** curriculum and is implemented in **C**, with two versions:
-
-- `philo/` — uses **threads** and **mutexes**
-- `philo_bonus/` — uses **processes** and **semaphores**
-
----
-
 ## The Problem
 
 - N philosophers sit at a round table with N forks between them.
