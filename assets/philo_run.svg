@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="560" height="516" viewBox="0 0 560 516" font-family="Menlo,Consolas,DejaVu Sans Mono,monospace" font-size="14">
+<rect width="560" height="516" rx="10" fill="#1e2127"/>
+<path d="M0 10a10 10 0 0 1 10-10h540a10 10 0 0 1 10 10v24H0z" fill="#2c313a"/>
+<circle cx="20" cy="17" r="6" fill="#ff5f56"/><circle cx="40" cy="17" r="6" fill="#ffbd2e"/><circle cx="60" cy="17" r="6" fill="#27c93f"/>
+<text x="280" y="22" fill="#abb2bf" text-anchor="middle" font-size="12">philo — no one dies (first lines)</text>
+<text x="20" y="62" fill="#abb2bf"><tspan fill="#98c379">$</tspan> ./philo 5 800 200 200</text>
+<text y="82"><tspan x="20" fill="#5c6370">1</tspan><tspan x="80" fill="#abb2bf">1</tspan><tspan x="110" fill="#e5c07b">has taken a fork</tspan></text>
+<text y="102"><tspan x="20" fill="#5c6370">1</tspan><tspan x="80" fill="#abb2bf">1</tspan><tspan x="110" fill="#e5c07b">has taken a fork</tspan></text>
+<text y="122"><tspan x="20" fill="#5c6370">1</tspan><tspan x="80" fill="#abb2bf">1</tspan><tspan x="110" fill="#98c379">is eating</tspan></text>
+<text y="142"><tspan x="20" fill="#5c6370">1</tspan><tspan x="80" fill="#abb2bf">3</tspan><tspan x="110" fill="#e5c07b">has taken a fork</tspan></text>
+<text y="162"><tspan x="20" fill="#5c6370">1</tspan><tspan x="80" fill="#abb2bf">3</tspan><tspan x="110" fill="#e5c07b">has taken a fork</tspan></text>
+<text y="182"><tspan x="20" fill="#5c6370">1</tspan><tspan x="80" fill="#abb2bf">3</tspan><tspan x="110" fill="#98c379">is eating</tspan></text>
+<text y="202"><tspan x="20" fill="#5c6370">201</tspan><tspan x="80" fill="#abb2bf">3</tspan><tspan x="110" fill="#61afef">is sleeping</tspan></text>
+<text y="222"><tspan x="20" fill="#5c6370">201</tspan><tspan x="80" fill="#abb2bf">4</tspan><tspan x="110" fill="#e5c07b">has taken a fork</tspan></text>
+<text y="242"><tspan x="20" fill="#5c6370">201</tspan><tspan x="80" fill="#abb2bf">4</tspan><tspan x="110" fill="#e5c07b">has taken a fork</tspan></text>
+<text y="262"><tspan x="20" fill="#5c6370">201</tspan><tspan x="80" fill="#abb2bf">4</tspan><tspan x="110" fill="#98c379">is eating</tspan></text>
+<text y="282"><tspan x="20" fill="#5c6370">201</tspan><tspan x="80" fill="#abb2bf">5</tspan><tspan x="110" fill="#e5c07b">has taken a fork</tspan></text>
+<text y="302"><tspan x="20" fill="#5c6370">201</tspan><tspan x="80" fill="#abb2bf">1</tspan><tspan x="110" fill="#61afef">is sleeping</tspan></text>
+<text y="322"><tspan x="20" fill="#5c6370">201</tspan><tspan x="80" fill="#abb2bf">2</tspan><tspan x="110" fill="#e5c07b">has taken a fork</tspan></text>
+<text y="342"><tspan x="20" fill="#5c6370">201</tspan><tspan x="80" fill="#abb2bf">2</tspan><tspan x="110" fill="#e5c07b">has taken a fork</tspan></text>
+<text y="362"><tspan x="20" fill="#5c6370">201</tspan><tspan x="80" fill="#abb2bf">2</tspan><tspan x="110" fill="#98c379">is eating</tspan></text>
+<text y="382"><tspan x="20" fill="#5c6370">401</tspan><tspan x="80" fill="#abb2bf">1</tspan><tspan x="110" fill="#c678dd">is thinking</tspan></text>
+<text y="402"><tspan x="20" fill="#5c6370">401</tspan><tspan x="80" fill="#abb2bf">4</tspan><tspan x="110" fill="#61afef">is sleeping</tspan></text>
+<text y="422"><tspan x="20" fill="#5c6370">401</tspan><tspan x="80" fill="#abb2bf">5</tspan><tspan x="110" fill="#e5c07b">has taken a fork</tspan></text>
+<text y="442"><tspan x="20" fill="#5c6370">401</tspan><tspan x="80" fill="#abb2bf">5</tspan><tspan x="110" fill="#98c379">is eating</tspan></text>
+<text y="462"><tspan x="20" fill="#5c6370">401</tspan><tspan x="80" fill="#abb2bf">3</tspan><tspan x="110" fill="#c678dd">is thinking</tspan></text>
+<text y="482"><tspan x="20" fill="#5c6370">401</tspan><tspan x="80" fill="#abb2bf">2</tspan><tspan x="110" fill="#61afef">is sleeping</tspan></text>
+</svg>
